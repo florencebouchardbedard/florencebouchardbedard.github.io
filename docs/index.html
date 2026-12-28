@@ -1,51 +1,188 @@
 <!doctype html>
 <html lang="fr-CA">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>Florence Bouchard-Bédard – architecte</title>
-  <style>
-    body {
-      margin: 0;
-      background: #fff;
-      color: #080808;
-      font: clamp(12px, 0.9vw, 17.5px)/1.15 Helvetica, Arial, sans-serif;
-      -webkit-text-size-adjust: 100%;
-    }
-    main {
-      display: grid;
-      min-height: 100vh;
-      min-height: 100dvh;
-      place-items: center;
-    }
-    h1 {
-      position: absolute;
-      top: 4.05vh;
-      top: 4.05dvh;
-      left: 2.93vw;
-      margin: 0;
-      font: inherit;
-      white-space: nowrap;
-    }
-    p { margin: 0; }
-    @media (max-width: 930px), (max-aspect-ratio: 6/5) {
-      h1 { left: 4vw; }
-    }
-    @media (max-width: 660px) {
-      body { font-size: min(13px, 4.8vw); }
-      h1 { top: 16.5px; left: 5vw; }
-    }
-    @media (max-height: 530px) and (orientation: landscape) {
-      body { font-size: 12px; }
-      h1 { top: 10.5px; left: 3vw; }
-    }
-  </style>
-</head>
-<body>
-  <main>
-    <h1><strong>Florence Bouchard-Bédard</strong> - architecte</h1>
-    <p>Site en construction.</p>
-  </main>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta
+      name="description"
+      content="Florence Bouchard-Bédard, architecte à Québec. Sélection de projets, approche, parcours et coordonnées."
+    />
+    <title>Florence Bouchard-Bédard - architecte</title>
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <div id="site">
+      <header>
+        <h1>
+          <a href="#selection" data-accueil><strong>Florence Bouchard-Bédard</strong> - architecte</a>
+        </h1>
+        <nav aria-label="Navigation principale">
+          <a href="#selection"><span>Sélection</span></a>
+          <a href="#a-propos"><span>À propos</span></a>
+          <a href="#contact"><span>Contact</span></a>
+        </nav>
+      </header>
+      <main>
+        <!-- Les images de la sélection peuvent être ordonnées indépendamment des projets. -->
+        <section id="selection" class="vue" aria-label="Sélection">
+          <div class="page" tabindex="-1" aria-label="Photographies de la sélection" role="region">
+            <div class="serie">
+              <a href="#residence-lemesurier"
+                ><img
+                  src="images/lemesurier/cuisine.jpg"
+                  width="1365"
+                  height="2048"
+                  alt="La cuisine et la salle à manger ouvertes sur la cour."
+                  fetchpriority="high"
+              /></a>
+              <a href="#residence-lemesurier"
+                ><img
+                  src="images/lemesurier/palier.jpg"
+                  width="1365"
+                  height="2048"
+                  alt="Le palier et le passage vers la salle de bain sous le puits de lumière."
+                  loading="lazy"
+              /></a>
+              <a href="#residence-lemesurier"
+                ><img
+                  src="images/lemesurier/fenetre.jpg"
+                  width="1365"
+                  height="2048"
+                  alt="Depuis la pièce voisine, vue vers la cuisine et le feuillage."
+                  loading="lazy"
+              /></a>
+              <a href="#residence-lemesurier"
+                ><img
+                  src="images/lemesurier/chambre.jpg"
+                  width="1365"
+                  height="2048"
+                  alt="La tête de lit en bois et la suspension en laiton de la chambre."
+                  loading="lazy"
+              /></a>
+              <a href="#residence-lemesurier"
+                ><img
+                  src="images/lemesurier/puits-de-lumiere.jpg"
+                  width="1365"
+                  height="2048"
+                  alt="Jeu d’ombre et de lumière sur les parois du puits de lumière."
+                  loading="lazy"
+              /></a>
+            </div>
+            <a class="retour" href="#selection">Retour en haut</a>
+          </div>
+          <p id="legende" aria-hidden="true"></p>
+        </section>
+
+        <article class="vue projet" id="residence-lemesurier" aria-labelledby="titre-lemesurier">
+          <div class="page" tabindex="-1" aria-label="Photographies du projet" role="region">
+            <div class="serie">
+              <img
+                src="images/lemesurier/cuisine.jpg"
+                width="1365"
+                height="2048"
+                alt="La cuisine et la salle à manger ouvertes sur la cour."
+                fetchpriority="high"
+              />
+              <img
+                src="images/lemesurier/ilot.jpg"
+                width="1365"
+                height="2048"
+                alt="Évier intégré au comptoir en acier inoxydable de l’îlot."
+                loading="lazy"
+              />
+              <img
+                src="images/lemesurier/fenetre.jpg"
+                width="1365"
+                height="2048"
+                alt="Depuis la pièce voisine, vue vers la cuisine et le feuillage."
+                loading="lazy"
+              />
+              <img
+                src="images/lemesurier/palier.jpg"
+                width="1365"
+                height="2048"
+                alt="Le palier et le passage vers la salle de bain sous le puits de lumière."
+                loading="lazy"
+              />
+              <img
+                src="images/lemesurier/chambre.jpg"
+                width="1365"
+                height="2048"
+                alt="La tête de lit en bois et la suspension en laiton de la chambre."
+                loading="lazy"
+              />
+              <img
+                src="images/lemesurier/puits-de-lumiere.jpg"
+                width="1365"
+                height="2048"
+                alt="Jeu d’ombre et de lumière sur les parois du puits de lumière."
+                loading="lazy"
+              />
+            </div>
+            <a class="retour" href="#residence-lemesurier">Retour en haut</a>
+          </div>
+          <aside class="fiche" aria-label="Informations sur le projet">
+            <div class="credits">
+              <p>Rénovation, Québec, 2025</p>
+              <p>
+                La cuisine s’ouvre sur la cour. À l’étage, un puits de lumière éclaire le palier jusqu’au
+                seuil de la salle de bain.
+              </p>
+              <p>
+                Entrepreneur général : Sequoia Construction<br />Cuisiniste : Cuisiconcept<br />Photos :
+                Gabriel Demeule
+              </p>
+            </div>
+            <h2 class="titre" id="titre-lemesurier">Résidence Lemesurier</h2>
+          </aside>
+        </article>
+
+        <section class="vue" id="a-propos" aria-label="À propos">
+          <div class="page" tabindex="-1">
+            <div class="colonne">
+              <h2>Approche</h2>
+              <p>
+                Architecte basée à Québec, j’aime faire des maisons et des beaux projets dans une optique
+                de respect de l’existant, du territoire et des habitants. Chaque projet est une occasion
+                d’inscrire sa marque dans le territoire de manière durable et flexible.
+              </p>
+              <h2>Parcours</h2>
+              <h3>Pratique</h3>
+              <ul>
+                <li>Coarchitecture</li>
+                <li>Jérôme Lapierre Architecte</li>
+                <li>B Architecture</li>
+              </ul>
+              <h3>Formation</h3>
+              <ul>
+                <li>Maîtrise en architecture, Université Laval</li>
+                <li>Diplôme supérieur en arts appliqués, École Boulle</li>
+                <li>Baccalauréat en architecture</li>
+              </ul>
+            </div>
+            <a class="retour" href="#a-propos" hidden>Retour en haut</a>
+          </div>
+        </section>
+        <section class="vue" id="contact" aria-label="Contact">
+          <div class="page" tabindex="-1">
+            <div class="colonne">
+              <p>
+                Pour tout projet, collaboration ou autre demande, n’hésitez pas à me contacter. Il me
+                fera plaisir d’en discuter!
+              </p>
+              <address>
+                <a href="mailto:florencebouchardbedard@gmail.com">florencebouchardbedard@gmail.com</a>
+                <a href="tel:+14189996588">418.999.6588</a>
+                <a href="https://www.instagram.com/floboubed/" target="_blank" rel="noopener noreferrer"
+                  >@floboubed</a
+                >
+              </address>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="site.js"></script>
+  </body>
 </html>
