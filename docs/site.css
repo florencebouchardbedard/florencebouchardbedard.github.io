@@ -1,0 +1,386 @@
+body {
+  container-type: size;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  background: white;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+#site {
+  --ecran: 100cqh;
+  --marge: 2.93cqw;
+  --bord: calc(var(--ecran) * 0.0405);
+  --taille: clamp(12px, 0.9cqw, 17.5px);
+  --largeur: min(calc(var(--ecran) * 0.46296), 47cqw);
+  --blanc: calc((var(--ecran) - var(--largeur) * 1.5) / 2);
+  --pied: calc(var(--bord) + 1.15em);
+  --entete: calc(var(--bord) * 2 + 1.15em);
+  font:
+    var(--taille) / 1.15 Helvetica,
+    Arial,
+    sans-serif;
+  color: #080808;
+  background: white;
+  -webkit-text-size-adjust: 100%;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul {
+  padding: 0;
+  margin: 0;
+}
+body {
+  overflow: hidden;
+}
+h1,
+h2,
+h3,
+address {
+  font: inherit;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+a:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 4px;
+}
+a {
+  text-underline-offset: 3px;
+}
+#site {
+  position: relative;
+  height: var(--ecran);
+  overflow: hidden;
+}
+header {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: var(--bord) var(--marge);
+  background: #fff;
+  display: flex;
+  justify-content: space-between;
+  white-space: nowrap;
+  align-items: baseline;
+}
+nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  width: max(25.1cqw, 275px);
+}
+nav a {
+  justify-self: start;
+  position: relative;
+}
+nav a:nth-child(2) {
+  justify-self: center;
+}
+nav a:last-child {
+  justify-self: end;
+}
+nav a::before,
+h1 a::before,
+.retour::before {
+  content: "";
+  position: absolute;
+  inset: -0.85em -0.55em;
+}
+h1 a {
+  position: relative;
+}
+nav a span {
+  display: block;
+  transition: transform 0.21s ease;
+}
+nav a[aria-current] span {
+  transform: skewX(-8deg);
+}
+@media (hover: hover) and (pointer: fine) {
+  nav a:not([aria-current]):hover span {
+    transform: skewX(-6deg);
+    transition-delay: 180ms;
+  }
+  .retour:hover,
+  address a:hover {
+    text-decoration: underline;
+  }
+}
+.page {
+  outline: none;
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  scrollbar-width: none;
+  scroll-padding-top: var(--entete);
+  scroll-padding-bottom: var(--pied);
+}
+.page::-webkit-scrollbar {
+  display: none;
+}
+.serie {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: var(--blanc);
+  gap: calc(var(--ecran) * 0.235);
+}
+.serie > * {
+  width: var(--largeur);
+  display: block;
+  flex: none;
+}
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#legende,
+.fiche {
+  position: absolute;
+  z-index: 3;
+  bottom: var(--bord);
+  left: var(--marge);
+}
+#legende {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease;
+}
+#legende.visible {
+  opacity: 1;
+}
+.fiche {
+  width: min(22cqw, 24em);
+}
+.credits {
+  padding-bottom: 1.35em;
+  line-height: 1.22;
+}
+.credits p + p {
+  margin-top: 1.12em;
+}
+.fiche .titre {
+  font-weight: 700;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.retour {
+  position: relative;
+  display: block;
+  z-index: 2;
+  margin-left: auto;
+  margin-right: var(--marge);
+  margin-top: calc(-1 * var(--pied));
+  margin-bottom: var(--bord);
+  width: max-content;
+}
+.colonne {
+  margin-inline: auto;
+  width: clamp(355px, 31cqw, 610px);
+  min-height: var(--ecran);
+  padding-bottom: calc(var(--pied) + 3em);
+  padding-top: max(var(--entete), calc(var(--ecran) * 0.252));
+  line-height: 1.16;
+}
+.colonne p:not(:first-child),
+h3,
+ul {
+  margin-top: 1em;
+}
+.colonne h2:not(:first-child) {
+  margin-top: 5.5em;
+}
+ul {
+  list-style: none;
+}
+li:before {
+  content: "_";
+}
+address {
+  margin-top: 2.2em;
+}
+address a {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+@container (max-width:1050px) or (max-aspect-ratio:13/10) {
+  #site {
+    --largeur: min(69cqw, calc(var(--ecran) * 0.46296));
+  }
+  .fiche {
+    width: min(24cqw, 22em);
+  }
+}
+/* Lorsque la marge ne peut plus contenir les crédits, réserver un volet sous la photo. */
+@container (max-width:930px) or (max-aspect-ratio:6/5) {
+  #site {
+    --marge: 4cqw;
+  }
+  .fiche,
+  #legende {
+    background: white;
+    left: 0;
+    right: 0;
+    width: 100%;
+    bottom: 0;
+    padding: 1.2em var(--marge) var(--bord);
+  }
+  .credits {
+    width: min(100%, 31em);
+    max-height: calc(var(--ecran) - var(--entete) - 5em);
+    overflow: auto;
+  }
+  .retour {
+    z-index: 5;
+  }
+  .fiche {
+    --presentation: dessous;
+    pointer-events: none;
+  }
+}
+@container (max-width:660px) {
+  #site {
+    --taille: 13px;
+    --marge: 5cqw;
+    --bord: 16.5px;
+    --entete: calc(var(--bord) * 2 + 3.8em);
+    --largeur: min(86cqw, calc((var(--ecran) - 179.4px) / 1.5));
+    --blanc: calc((var(--ecran) - var(--largeur) * 1.5) / 2 + 16px);
+  }
+  header {
+    display: block;
+  }
+  nav {
+    width: 100%;
+    margin-top: 1.5em;
+  }
+  .serie {
+    padding-bottom: calc(var(--blanc) - 32px);
+    gap: calc(var(--ecran) * 0.17);
+  }
+  .colonne {
+    width: calc(100% - 2 * var(--marge));
+    padding-top: max(calc(var(--entete) + 2em), calc(var(--ecran) * 0.205));
+    line-height: 1.3;
+  }
+  .colonne h2:not(:first-child) {
+    margin-top: 4.5em;
+  }
+  address a {
+    padding-block: 0.34em;
+  }
+  .fiche {
+    padding-top: 0.85em;
+  }
+  .credits p + p {
+    margin-top: 0.8em;
+  }
+  .credits {
+    padding-bottom: 1em;
+    padding-right: 0.1em;
+  }
+  .retour::before {
+    inset: -1em -0.55em;
+  }
+}
+@container (max-height:530px) and (orientation:landscape) {
+  #site {
+    --bord: 10.5px;
+    --marge: 3cqw;
+    --taille: 12px;
+    --largeur: calc(var(--ecran) * 0.42);
+    --blanc: calc(var(--ecran) * 0.185);
+    --entete: 48px;
+  }
+  header {
+    display: flex;
+  }
+  nav {
+    width: 36cqw;
+    min-width: 200px;
+    margin-top: 0;
+  }
+  .serie {
+    padding-bottom: var(--blanc);
+  }
+  .fiche {
+    --presentation: initial;
+    pointer-events: auto;
+    width: 25cqw;
+    padding: 0;
+    left: var(--marge);
+    bottom: var(--bord);
+  }
+  .credits {
+    max-height: calc(var(--ecran) - 100px);
+    overflow: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #legende,
+  nav a > * {
+    transition: none !important;
+  }
+}
+header,
+#legende {
+  pointer-events: none;
+}
+header a {
+  pointer-events: auto;
+}
+.credits {
+  overscroll-behavior: contain;
+}
+
+/* Si JavaScript est désactivé, les sections restent lisibles à la suite. */
+body:not(.interactif) {
+  overflow: auto;
+}
+body:not(.interactif) #site {
+  height: auto;
+  overflow: visible;
+}
+body:not(.interactif) header {
+  position: sticky;
+}
+body:not(.interactif) .page {
+  position: static;
+  overflow: visible;
+}
+body:not(.interactif) .fiche {
+  position: static;
+  margin: var(--marge);
+  width: auto;
+}
+body:not(.interactif) .credits {
+  max-height: none;
+}
+body:not(.interactif) .vue {
+  scroll-margin-top: var(--entete);
+}
+@container (max-height:530px) and (max-width:930px) and (orientation:landscape) {
+  .fiche {
+    --presentation: paysage;
+  }
+}
